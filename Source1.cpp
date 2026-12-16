@@ -1,4 +1,4 @@
-#inlcude <iostream>
+#include <iostream>
 #include <iomanip>
 #include <string>
 using namespace std;
@@ -10,7 +10,7 @@ string twoDigitString(unsigned int n) {
 	return to_string(n);
 }
 // this allows to use n repeatd times for borders and spacing
-string nCharString(size_t n, Char c) {
+string nCharString(size_t n, char c) {
 	return string(n, c);
 }
 // This is the format for the 24 Hours
@@ -18,22 +18,22 @@ string formatTime24(unsigned int h, unsigned int m, unsigned int s) {
 	return twoDigitString(h) + ":" + twoDigitString(m) + ":" + twoDigitString(s);
 }
 // this is the format for the 12 Hours
-string formatTime12(unsigned inth, unsigned int m, unsigned int s) {
-	string period = (h >= 12) ? "P M" : "A M";
+string formatTime12(unsigned int h, unsigned int m, unsigned int s) {
+	string period = (h >= 12) ? "PM" : "AM";
 	unsigned int hour12 = h % 12;
 	if (hour12 == 0) {
-		hour 12 == 12;
+		hour12 = 12;
 	}
 	return twoDigitString(hour12) + ":" + twoDigitString(m) + ":" + twoDigitString(s) + " " + period;
 }
 // This lets us place them side by side.
 void displayClocks(unsigned int h, unsigned int m, unsigned int s) {
 	cout << nCharString(27, '*') << nCharString(3, ' ') << nCharString(27, '*') << endl;
-	cout << "*" << nCharString(6. ' ') << "12-Hour Clock" << nCharString(6, ' ') << "*";
+	cout << "*" << nCharString(6, ' ') << "12-Hour Clock" << nCharString(6, ' ') << "*";
 	cout << nCharString(3, ' ');
-	cout << "*" << nchartString(6, ' ') << "24-Hour Clock" << nCharString(6, ' ') << "*" << endl;
+	cout << "*" << nCharString(6, ' ') << "24-Hour Clock" << nCharString(6, ' ') << "*" << endl;
 	cout << endl;
-	cout << "*" nCharString(6, ' ') << formatTime12(h, m, s) << nCharString(7, ' ') << "*";
+	cout << "*" << nCharString(6, ' ') << formatTime12(h, m, s) << nCharString(7, ' ') << "*";
 	cout << nCharString(3, ' ');
 	cout << "*" << nCharString(8, ' ') << formatTime24(h, m, s) << nCharString(9, ' ') << "*" << endl;
 	cout << nCharString(27, '*') << nCharString(3, ' ') << nCharString(27, '*') << endl;
@@ -52,9 +52,9 @@ void printMenu() {
 unsigned int getMenuChoice(unsigned int maxChoice) {
 	unsigned int choice;
 	cin >> choice;
-	whle(cin.fail() || choice < 1 || choice > maxChoice) {
+	while (cin.fail() || choice < 1 || choice > maxChoice) {
 		cin.clear();
-		cin.ignore(10, 000, '\n');
+		cin.ignore(10000, '\n');
 		cout << "Invalid choice. Please enter a number between 1 and " << maxChoice << ": ";
 		cin >> choice;
 	}
@@ -90,7 +90,7 @@ int main() {
 	// This gets the User input for the Initial Time allowing a foundation.
 	cout << "Enter initial hours(0-23): ";
 	cin >> hours;
-	whle(cin.fail() || hours > 23) {
+	while (cin.fail() || hours > 23) {
 		cin.clear();
 		cin.ignore(10000, '\n');
 		cout << "Invalid input, Enter hours (0-23): ";
